@@ -1079,3 +1079,14 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
   own name and refuses to overwrite an existing master.
 - Mix check by RMS misreads a bass-only bed (it read 14 dB under the voice); measured in LUFS on the separated stems the
   three mixes sit 17-19 LU under. Judge the bed with loudness units, not raw RMS.
+
+## 2026-11-28 — CLAIM guarantee short
+
+- First upload had a silent audio track (camera recorded with the mic unpaired); the reshoot had sound. Check the audio
+  level of every new upload before cutting: a silent track still transcribes to a few garbage words.
+- Delivered "Stop leading with a guarantee" (59 s, 1.1x, mirrored, blurred room). Twelfth look: frosted glass (light
+  glass cards over the blurred room, entrances that defrost from blur). With the face lock at eye line 800 the band
+  between the title and the top of the hair is only y 404-616, so every card was designed for that strip (face rule).
+- A streamed download died with the container mid-way and left an unreadable .mov (no index). Stream working copies
+  into .mkv, which stays readable up to the point it stopped.
+- Lip sync +2 ms on the master; music and effects 19.3 LU under the voice; unprompted transcript 99.4 % match.
