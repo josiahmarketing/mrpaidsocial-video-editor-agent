@@ -1100,3 +1100,16 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
 - Background blur: added `BLUR` to blurbg.py (default 6 unchanged); 2.5 gives a soft lens blur the reviewer asked for.
 - Music: reviewer wanted it more energetic; a bass-led 120 BPM pulse loop at 17.7 LU under the voice (loop seams faded
   5 ms). The same 17 sounds were re-downloaded for the new version per the library's per-video terms (byte-identical).
+
+## 2026-11-28 — /thank-you trio re-shoot (guarantee, why start now, different from last agency)
+
+- Three landscape takes cut at 1.1x with tight joins (LEAD 0.025 / TAIL 0.045 / MAXPAUSE 0.24), every spoken "cut" and its
+  false start dropped; joinchk read at every join including the first second.
+- printblur's track.py / blur.py assumed a 1080x1920 frame; they now read the input's own size, so landscape works. In a
+  tight face-locked landscape framing only the top edge of a shirt print shows, at a fixed spot: a fixed "track"
+  (identity per frame) over a bottom-centre box did the job, with a wider search area so hands reaching in from outside
+  the box stay sharp.
+- A background job that runs longer than 30 minutes is stopped and can leave a half-written MP4 (no index): run long
+  per-video passes one per call, and probe every intermediate's frame count before deleting its input.
+- Sound rule held by checking every library id against all earlier downloads before picking (six of the first picks
+  had been used before).

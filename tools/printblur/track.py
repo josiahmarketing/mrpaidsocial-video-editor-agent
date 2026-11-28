@@ -6,7 +6,8 @@
 # Env: ROI "x,y,w,h" search region, REF_T, SEED "x,y" a point inside the print in the reference frame, CUTS "t1,t2,..."
 # shot changes in seconds, MININ minimum RANSAC inliers (default 8).
 import sys, os, json, subprocess, numpy as np, cv2
-src, out = sys.argv[1:3]; W, H, FPS = 1080, 1920, 30
+src, out = sys.argv[1:3]
+W, H = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip().split(",")); FPS = 30   # the input's own size (was fixed at 1080x1920: portrait only)
 rx, ry, rw, rh = map(int, os.environ.get("ROI", "110,1060,860,860").split(",")); REF_T = float(os.environ.get("REF_T", 1.0))
 sx, sy = map(int, os.environ.get("SEED", "570,1650").split(",")); CUTS = [float(c) for c in os.environ.get("CUTS", "").split(",") if c]; MININ = int(os.environ.get("MININ", 8))
 MARK = [int(v) for v in os.environ.get("MARK", "").split(",") if v]

@@ -10,7 +10,8 @@
 import sys, os, json, subprocess, numpy as np, cv2, mediapipe as mp
 from mediapipe.tasks import python as mpp
 from mediapipe.tasks.python import vision
-src, tj, out = sys.argv[1:4]; W, H, FPS = 1080, 1920, 30
+src, tj, out = sys.argv[1:4]
+W, H = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip().split(",")); FPS = 30   # the input's own size (was fixed at 1080x1920: portrait only)
 D = json.load(open(tj)); rx, ry, rw, rh = D["roi"]; X, Y, RW, RH = D["rect"]; T = D["track"]; CUTS = [round(c * FPS) for c in D.get("cuts", [])]
 DIL = int(os.environ.get("DIL", 40)); NCC = float(os.environ.get("NCC", 0.6)); QA = os.environ.get("QA")
 ONLY = [tuple(float(v) * FPS for v in r.split("-")) for r in os.environ.get("ONLY", "").split(",") if r]
