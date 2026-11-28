@@ -1090,3 +1090,13 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
 - A streamed download died with the container mid-way and left an unreadable .mov (no index). Stream working copies
   into .mkv, which stays readable up to the point it stopped.
 - Lip sync +2 ms on the master; music and effects 19.3 LU under the voice; unprompted transcript 99.4 % match.
+
+## 2026-11-28 — CLAIM v2 (reviewer notes)
+
+- v1 opened on "Pressure washing in, cut.": the false start sat inside the first utterance (pause under the split
+  threshold) and both transcripts of the cut dropped it; joinchk's join 0 had heard it and I had read past it. Fixed with
+  an absolute start found from the energy envelope. uttercut README now says to read join 0 and how to find the retake.
+- Ending: v1's last two frames caught an eye close; v2 ends where the last word decays (-45 dB).
+- Background blur: added `BLUR` to blurbg.py (default 6 unchanged); 2.5 gives a soft lens blur the reviewer asked for.
+- Music: reviewer wanted it more energetic; a bass-led 120 BPM pulse loop at 17.7 LU under the voice (loop seams faded
+  5 ms). The same 17 sounds were re-downloaded for the new version per the library's per-video terms (byte-identical).

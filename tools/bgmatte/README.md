@@ -11,7 +11,8 @@ scripts (or point `MODNET=/path/model.onnx` at it):
 The model file is gitignored (it is a binary download, not a source file).
 
 - `blurbg.py in.mov out.mp4 [ss dur]` — @30, at the input's own size unless `SIZE=WxH` is set (it then scales):
-  keeps the speaker sharp, blurs the room (downscaled Gaussian plate). Matte 640x352 for landscape, 352x640 for
+  keeps the speaker sharp, blurs the room (downscaled Gaussian plate; `BLUR` = sigma at quarter size, default 6 =
+  room unreadable; 2.5 = a soft lens blur where the room still reads, which a reviewer preferred). Matte 640x352 for landscape, 352x640 for
   portrait (env MW/MH), computed every 2nd frame. (It used to default to 1920x1080 without scaling, so a 9:16 input
   came out as scrambled landscape frames while the run reported success: probe the output's size before deleting
   the input.) ~4 fps on 4 cores

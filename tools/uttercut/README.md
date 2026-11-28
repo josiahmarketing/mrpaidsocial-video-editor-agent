@@ -46,6 +46,12 @@ utterances first makes every restart its own visible line.
 4. Transcribe the cut and run `tcheck.py`.
 5. Run `joinchk.py` and read every join. Then check every flagged head or tail with `headchk.py`. Transcribers drop or mishear fast,
    quiet words such as "you get", "it was… okay", or a trailing "so…".
+   Read join 0 too (the cut's first piece): a false start and its spoken "cut" can sit INSIDE the first utterance
+   when the pause before the retake is under the split threshold, and the utterance transcript (and a prompted
+   transcript of the cut) then drop them. One delivered cut opened on "Pressure washing in, cut." that way. Find the
+   retake from the energy envelope (speech, gap, a short burst for "cut", gap, speech) and start the piece there.
+   Also end the last piece where the voice decays (about -45 dB), not later: speakers close their eyes or look away
+   right after the last word, and the reviewer notices it.
 6. Fix an edge with `start` / `end`, and re-cut.
 7. For "immediate" cuts use `LEAD=0.04 TAIL=0.06 MAXPAUSE=0.2`, then run `gaze.py` on the cut. Glances at the end of a
    sentence go away with the tighter tail; glances at the start of a sentence cannot be cut without clipping the
