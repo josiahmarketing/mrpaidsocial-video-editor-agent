@@ -7,7 +7,10 @@ so = ort.SessionOptions(); so.intra_op_num_threads = 4
 import os; sess = ort.InferenceSession(os.environ.get("MODNET", os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "modnet.onnx")), so)
 bg0 = cv2.imread(bgp); bh, bw = bg0.shape[:2]
 s = max(W * 1.25 / bw, H * 1.25 / bh); bg0 = cv2.resize(bg0, (int(bw * s), int(bh * s)), interpolation=cv2.INTER_AREA)
-bg0 = cv2.GaussianBlur(bg0, (0, 0), 22); bg0 = (bg0.astype(np.float32) * 0.5 + np.array([40, 8, 8], np.float32) * 0.5 * 0.35).clip(0, 255).astype(np.uint8)
+# BGBLUR: blur sigma of the plate (22 = only colour and shapes survive; 8-10 = a screen you can tell is a table).
+# BGDIM: how far the plate is pulled toward a dark navy (0.5 default; 0 keeps its own colours, for a "no dark tint" brief).
+BGBLUR, BGDIM = float(os.environ.get("BGBLUR", 22)), float(os.environ.get("BGDIM", 0.5))
+bg0 = cv2.GaussianBlur(bg0, (0, 0), BGBLUR); bg0 = (bg0.astype(np.float32) * (1 - BGDIM) + np.array([40, 8, 8], np.float32) * BGDIM * 0.35).clip(0, 255).astype(np.uint8)
 dec = ["ffmpeg", "-v", "error", "-i", inp, "-vf", f"fps={FPS},scale={W}:{H}:flags=lanczos", "-pix_fmt", "bgr24", "-f", "rawvideo", "-"]
 enc = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
        "-c:v", "libx264", "-preset", "medium", "-crf", "12", "-g", "1", "-bf", "0", "-pix_fmt", "yuv420p", out]
