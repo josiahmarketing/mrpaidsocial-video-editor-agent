@@ -1126,3 +1126,19 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
   final ~0.2 s instead.
 - A speaker who turns away to read a list (here a cheat sheet he asked to be a "simple motion graphic") gets a full-frame
   graphic for exactly that piece, cut in and out on the piece joins.
+
+## 2026-12-05 — dec4 v2: no-pause re-cuts of all three shorts
+
+- His note: "seamless, you could barely tell there's a cut ... no pause", and "cut" always means go to the restarted line.
+  Re-cut all three at LEAD 0.02 / TAIL 0.035 / MAXPAUSE 0.10; `gaps.py` (new) shows the longest silence left is 0.16 s.
+- Found and fixed three things v1 shipped with:
+  - A false start plus "cut" at 0:00 of the $286 video. The utterance splitter kept "false start, cut, clean read" in
+    one utterance whose text showed only the clean read. New `tools/uttercut/restarts.py` listens to the finished cut
+    unprompted and flags any "cut" or repeated phrase; it is now in the pipeline skill's base-cut checks.
+  - A comment pill placed in the same layer as a z-indexed iPad panel and drawn under it. `hyperframes check`, the
+    safe-zone checks and pops.mjs all passed; only a frame from the master showed it.
+  - Caption words from the transcription prompt ("just", "look like") that he never said. Prompt with numbers, names and
+    keywords only, and re-hear every disagreement with the unprompted pass.
+- A lower word count after tightening TAIL was not a clipped word: the energy envelope showed "though" inside the kept
+  segment; the transcriber had merged it. Documented in the uttercut README.
+- Skills/tools touched: tools/uttercut (gaps.py, restarts.py, README), video-edit-pipeline SKILL.md.
