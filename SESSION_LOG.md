@@ -1113,3 +1113,16 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
   per-video passes one per call, and probe every intermediate's frame count before deleting its input.
 - Sound rule held by checking every library id against all earlier downloads before picking (six of the first picks
   had been used before).
+
+## 2026-12-04 — three "simple" shorts (ad dead / cheap ads iPad split / $286 math)
+
+- Disk was full again; with his OK, raw footage and working media of projects older than a week were deleted (delivered
+  MP4s kept). 20 GB free.
+- Face lock and iPad split screens do not mix: when the speaker looks down to draw, the lock chases the head and zooms.
+  Use a fixed crop framed low enough to keep the face in view both ways (as on the first iPad video).
+- A tight face (large in frame) leaves no room above the head or below the chin: shrinking the lock (SCALE<1) cannot lift
+  the eyes because the frame edge would show, so the layout has to move instead (chips beside the shoulder, captions lower).
+- An eye close DURING the last word cannot be cut away without clipping the word: hold the last open-eyed frame for the
+  final ~0.2 s instead.
+- A speaker who turns away to read a list (here a cheat sheet he asked to be a "simple motion graphic") gets a full-frame
+  graphic for exactly that piece, cut in and out on the piece joins.
