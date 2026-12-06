@@ -1142,3 +1142,15 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
 - A lower word count after tightening TAIL was not a clipped word: the energy envelope showed "though" inside the kept
   segment; the transcriber had merged it. Documented in the uttercut README.
 - Skills/tools touched: tools/uttercut (gaps.py, restarts.py, README), video-edit-pipeline SKILL.md.
+
+## 2026-12-06 — dec4 v3: two "cut" restarts the checks missed
+
+- His note on v2: the $286 and split-screen videos still said "cut". Both were restarts hidden inside one utterance
+  whose transcript showed only the clean read: "so how do you know of what, cut, so how do you know exactly" and a
+  0.2 s scrap between "so when you're" and "so when your price".
+- restarts.py (6 s windows) and an edge-only pass found neither. A sentence of context makes the model drop a short
+  "cut" or hear it as "so"/"talk". New `shortscan.py` (2 s windows every 0.75 s) found the first. gaps.py now lists
+  pieces under 0.4 s, which would have flagged the second (a 0.20 s piece). `neighbours.py` hears the source just
+  outside each piece; every "cut" next to a kept line had 60 ms or more of silence before the piece.
+- Also undid a v2 caption change: re-heard alone and unprompted, he says "the cheapest spots look like Reels".
+- Skills/tools: tools/uttercut (shortscan.py, neighbours.py, gaps.py short pieces, README), video-edit-pipeline SKILL.md.

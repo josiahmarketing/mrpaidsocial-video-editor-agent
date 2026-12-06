@@ -134,8 +134,10 @@ Invoke **branded-ad-edit** and run its phases in order:
    - Split each take into utterances and keep one clean read per line.
    - Butt the pieces with no gap and let every sentence finish.
    - Prove it with `tcheck.py` and `headchk.py` (see its README and gotcha #45), then
-     `restarts.py` on the finished cut: an unprompted listen for any spoken "cut" or
-     restarted line hidden inside one utterance, and `gaps.py` for pauses left at joins.
+     `shortscan.py` on the finished cut (2 s windows: a 0.1-0.2 s "cut" vanishes when
+     the model hears the whole sentence) and `gaps.py` for pauses at joins and pieces
+     under 0.4 s (a scrap between a false start and its restart). An utterance's text
+     can show only the clean read while its audio holds "false start, cut, restart".
    Reviewers judge the whole edit by this pacing. "No pause before I talk,
    seamless, bang bang bang" is the bar.
    **When the brief is "make it look like it has no cuts"** (the speaker has
