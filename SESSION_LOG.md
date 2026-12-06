@@ -1154,3 +1154,10 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
   outside each piece; every "cut" next to a kept line had 60 ms or more of silence before the piece.
 - Also undid a v2 caption change: re-heard alone and unprompted, he says "the cheapest spots look like Reels".
 - Skills/tools: tools/uttercut (shortscan.py, neighbours.py, gaps.py short pieces, README), video-edit-pipeline SKILL.md.
+
+## 2026-12-06 — dec4 $286 v4: cheat-sheet cover came in 4 frames late
+
+- His note: you can see me going into the clip to hunch over and read. The full-frame cover was timed off a word
+  ("$500 job" - 0.27 s), but the lean starts on the first frame of that piece, so 4 frames of it showed. A cover
+  that hides something the speaker does on camera keys off the piece (EDL out_start, one frame early), not a word.
+  Re-cuts move word times relative to joins, so word-based offsets drift; EDL times do not.
