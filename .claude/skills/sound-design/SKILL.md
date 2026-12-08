@@ -177,6 +177,12 @@ Order of operations matters — every ratio below assumes step 1 happened first.
    Compare the two in LUFS (write both to wav, run ebur128), not raw RMS: a
    bass-only bed read 14 dB under the voice by RMS and 17 LU under by loudness,
    which matches how it sounds.
+   The residual has a floor: what the codec and limiter change in the voice itself
+   (about 21 LU under the voice in one mix). If moving the bed's volume does not
+   move the residual, the bed is under that floor and the residual is reporting the
+   floor. A piano loop read "21 LU under" at three volumes while the bed track was
+   really 30 LU under. Then measure the bed file times its volume against the voice
+   file directly (`volume=<v>,ebur128` on each) and set the level from that.
 
 3. **SFX: per-hit base volume × one kit master gain, capped.** Keep per-hit taste
    values in the ~0.28–0.5 range by type, then scale the whole kit with a single

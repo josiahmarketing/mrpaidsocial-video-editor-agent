@@ -1161,3 +1161,17 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
   ("$500 job" - 0.27 s), but the lean starts on the first frame of that piece, so 4 frames of it showed. A cover
   that hides something the speaker does on camera keys off the piece (EDL out_start, one frame early), not a word.
   Re-cuts move word times relative to joins, so word-based offsets drift; EDL times do not.
+
+## 2026-12-08 — SPEED proof video ($ in ads -> $ in jobs), v1
+
+- One 5:49 take, 46 utterances, many "cut" restarts. Kept the last clean read of every line (17 utterances), cut at 1.1x
+  to 64.4 s; longest pause at a join 0.15 s. shortscan (2 s windows) found no "cut" and no filler; neighbours showed
+  the skipped "cut"s sit just outside three pieces, each piece starting in silence.
+- His eyes are locked at y 800, so the usual chest band (y 870+) would have covered his mouth. Every graphic went in the
+  band between the headline card and the top of his head (y ~470-650); the subtitles stay on the chest.
+- No Ads Manager / CRM recordings were in the folder: the proof beats are plain stat tiles and a three-step flow,
+  not mock screenshots.
+- Poppins has no arrow glyph; the fallback drew a tiny dash in the headline. Used a drawn SVG arrow.
+- Bed level: verify's least-squares residual read the same at three bed volumes (its floor). Measured the bed file
+  times its volume directly and matched the approved dec4 videos (~25 LU under the voice).
+- Skills touched: sound-design (the residual floor).
