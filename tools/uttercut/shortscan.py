@@ -4,7 +4,7 @@
 import sys, subprocess, re, numpy as np
 from faster_whisper import WhisperModel
 m = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=4)
-LIKE = re.compile(r"^(cut|cuts|cup|cot|kat|cat|kut|caught|cud|kit|gut|cuz|talk|top|tuck|cuff|court|coat|card)$")
+LIKE = re.compile(r"^(cut|cuts|cup|cot|kat|cat|kut|caught|cud|kit|gut|cuz|talk|top|tuck|cuff|court|coat|card|redo|redid|retake)$")  # restart words: speakers also say "redo that part"
 for f in sys.argv[1:]:
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
     pad = np.zeros(4000, np.float32); n = 0

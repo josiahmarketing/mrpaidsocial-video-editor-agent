@@ -1175,3 +1175,17 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
 - Bed level: verify's least-squares residual read the same at three bed volumes (its floor). Measured the bed file
   times its volume directly and matched the approved dec4 videos (~25 LU under the voice).
 - Skills touched: sound-design (the residual floor).
+
+## 2026-12-13 — "Can't read your ad report?" (COLUMNS), v1
+
+- One 4:43 take, 42 utterances. His restart word this time was "redo that part" (and "read the part"), not only "cut".
+  Kept the last clean read of each line (30 utterances), 69.0 s at 1.1x, longest join pause 0.13 s; no filler, no
+  restart in the 2 s scan or at any piece edge. shortscan.py now also flags redo/redid/retake.
+- He asked for the box captions back (white box, spoken word on an ink pill, key words in brand blue): the plain
+  white-word subtitles of the two previous edits were a departure he did not want kept.
+- Hook: a generated photo of a hand holding a phone with a blank screen (1 credit), the report email + PDF table built
+  in the composition and scrolled on its screen, cut to his face on the next phrase. Cheaper and more controllable than
+  a generated clip (35 credits for 5 s), and the on-screen text is crisp.
+- Ads Manager-style tiles (plain word big, the column name small under it) in the band above his head; four chapter
+  cards that hold for a beat and shrink to a chip; a tile row must wait until its chapter card has gone.
+- Skills/tools: tools/uttercut/shortscan.py (restart words).
