@@ -1189,3 +1189,15 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
 - Ads Manager-style tiles (plain word big, the column name small under it) in the band above his head; four chapter
   cards that hold for a beat and shrink to a chip; a tile row must wait until its chapter card has gone.
 - Skills/tools: tools/uttercut/shortscan.py (restart words).
+
+## 2026-12-13 — "Cheap leads can lose you money" (no CTA), v1
+
+- One 5:12 take, 59 utterances, restart words "cut" / "redo that part" / "read that part". Last clean read per line
+  (24 utterances), 66.7 s. One line ended on a breath tail (-40 dB) that left a 0.23 s pause and a 0.13 s scrap at the
+  join; gaps.py flagged both, fixed with an explicit `end` on that utterance. Final cut: no pause over 0.12 s.
+- Opening word disagreed between transcribers ("guys" alone, "owners" with more context, the script says owners):
+  settled by re-hearing the first 2 s with three models; context wins over a 1 s window for a single word.
+- Comparison beat as a plain split: table on brand paper on top, face framed below (eyes moved from y 800 to ~1200 by
+  offsetting the video in a half-height box), captions moved to the seam for that beat; hard cut in and out.
+- A build that failed inside an `&&` chain left the previous index.html, and a render + master went out of it; the
+  frame check on the master (old caption visible) caught it. Read the build's own output before rendering.
