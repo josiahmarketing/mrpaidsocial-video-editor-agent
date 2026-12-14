@@ -323,6 +323,13 @@ draft opens before telling the user it is ready.
 - **Verify pixels and dB, not intentions.** A change is done when the rendered
   file shows it, not when the code contains it.
 - Probe media with ffprobe before reasoning about it.
+- **Screen-share recordings (OBS: screen plus a small webcam box) hide two traps.** (1) Classify screen vs
+  camera by the webcam box's hard top edge (mean step across its border row), not by how white the frame
+  is: a dimmed modal (an ad preview) reads as "camera" by brightness and its screen leaked into a camera
+  layout. (2) Speakers flip to their own script or notes mid-take. Before any screen clip is used as
+  b-roll, tile it at 1 fps and look at every frame; cut clips only from verified windows (a content test,
+  e.g. saturation for ad creatives or a reference-frame diff for a dashboard). Three of four clips on one
+  edit had the script document at an edge.
 - One batched snapshot beats twenty single-frame grabs.
 - **Many concurrent `<video>` players break caption gating.** With ~30 small clips playing at
   once (a "wall of my videos"), the rendered file showed every past caption stacked wherever the
