@@ -1201,3 +1201,19 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
   offsetting the video in a half-height box), captions moved to the seam for that beat; hard cut in and out.
 - A build that failed inside an `&&` chain left the previous index.html, and a render + master went out of it; the
   frame check on the master (old caption visible) caught it. Read the build's own output before rendering.
+
+## 2026-12-14 — YouTube "$5,683 in ads -> $23,082 in jobs", v1 (16:9)
+
+- Source: one 17:43 OBS recording (1080p60 HEVC): camera full frame, plus screen-share stretches with a small webcam box
+  (Ads Manager, ad previews, the CRM pipeline and, several times, his own script document). 154 utterances; last clean
+  read per line (restart words "cut" / "redo that part" / "read the part"), off-script chatter dropped: 3:57 at 1.1x.
+- Where he talked over a screen, the base is the webcam box (mirrored, enlarged) and the frame is always a full-screen
+  scene with his face in a bubble; screen recordings are used only as blurred b-roll clips cut from verified windows.
+- Screen vs camera by brightness failed (a dimmed ad-preview modal read as camera and leaked into a side layout); the
+  webcam box's hard top edge separates them cleanly. Three of four b-roll clips had the script document at an edge;
+  caught by tiling each clip at 1 fps. Both now in video-edit-pipeline's culture rules.
+- Kit changes (project copy): per-takeover face centre, six side-panel entrances/exits, camera reveal circle 2400 px (a
+  1200 px circle left a white corner when the face sits left of centre).
+- A caption fix keyed to "the first 'at' after <phrase>" hit the wrong word; key a fix to the word it follows. A pill
+  keyed to a phrase that also occurs earlier ("same ads") fired 9 s early; anchor every repeated phrase.
+- Skills touched: video-edit-pipeline.
