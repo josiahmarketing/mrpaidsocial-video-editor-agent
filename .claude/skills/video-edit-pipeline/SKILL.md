@@ -337,6 +337,14 @@ draft opens before telling the user it is ready.
   beat needs many clips playing together, pre-composite them into ONE video with ffmpeg `xstack`
   and keep the count labels as DOM text. Frame-tile the RENDER at the dense beats; the check pass
   does not see this.
+- **"No transition used twice" across a batch needs a ledger, not memory.** When several videos ship
+  together and the brief says no repeated transitions, keep one batch-level file (move name -> video)
+  that every build writes through a `once(move)` helper, which throws on reuse. A rebuild clears only its
+  own video's entries, so a later video still sees the earlier ones. The same applies to sounds: one
+  used-ids list per batch, checked before each library download.
+- **A wait loop like `while pgrep -f "blurbg.py t1"` inside `sh -c '...'` matches its own wrapper** (the
+  pattern is in the wrapper's command line) and never ends; the queued step silently never runs. Write the
+  pattern as `"[b]lurbg.py t1"` so it cannot match itself.
 - **Sorting a list of timed blocks invalidates every index into it.** A takeover list sorted by
   time left two blocks reading `TK[2]`/`TK[3]` — the wrong windows. Look blocks up by id.
 - Show competing options (crops especially) as images, not descriptions.

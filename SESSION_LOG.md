@@ -1217,3 +1217,20 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
 - A caption fix keyed to "the first 'at' after <phrase>" hit the wrong word; key a fix to the word it follows. A pill
   keyed to a phrase that also occurs earlier ("same ads") fired 9 s early; anchor every repeated phrase.
 - Skills touched: video-edit-pipeline.
+
+## 2026-12-15 — Thank-you page trio, re-shot (16:9): "What's on you", "The guarantee", "How the tracking works"
+
+- Source: three OBS webcam takes (1080p60 HEVC, 2.5–4 min each, many "cut" restarts). Last clean read per line, except
+  one line where the final retake dropped a word the on-screen list must match ("keep open estimate times"): the
+  earlier complete read was used. Restart inside an utterance ("So we need, cut. So we need to know…") resolved by
+  the loudness envelope after two transcribers disagreed. Cuts at 1.1x: 33 s, 37 s, 29 s.
+- Look: matched to the page the videos sit on (Inter, square corners, page grey), new for this client. Lists the page
+  quotes are on screen word for word (the four asks, the guarantee sentence, "What counts").
+- Video 3's script expected a pipeline screen recording; the take was to camera, so the pipeline is a motion graphic
+  (generic services, no client data) with the camera in a square webcam box, like a screen share.
+- 19 transitions, none repeated across the three (ledger: moves.json + once()); 45 fresh library sounds, none used
+  before (union list kept with the batch); three generated music beds, 20–21 LU under the voice (measured on the bed).
+- Checker catches worth knowing: CSS `transform` on an element GSAP later scales is an error (move the start state into
+  the timeline); a cold-seek check wants `opacity` in the fromTo destination when the from-vars reveal; a layer raised
+  above a card for a bubble move must be dropped back afterwards or it hides the next overlay (caught on a snapshot).
+- Skills touched: video-edit-pipeline (batch transition ledger; self-matching `pgrep -f` wait loops).
