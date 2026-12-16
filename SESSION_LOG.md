@@ -1234,3 +1234,17 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
   the timeline); a cold-seek check wants `opacity` in the fromTo destination when the from-vars reveal; a layer raised
   above a card for a bubble move must be dropped back afterwards or it hides the next overlay (caught on a snapshot).
 - Skills touched: video-edit-pipeline (batch transition ledger; self-matching `pgrep -f` wait loops).
+
+## 2026-12-16 — "Before our call" (thank-you page), v1 (16:9)
+
+- Source: one uploaded OBS take (3:45, 1080p60 HEVC, many "cut" restarts) -> 22 clean reads, 52 s at 1.1x.
+- Line choices worth noting: the last guarantee retake said "a hundred new booked jobs" (no "thousand"; two
+  transcribers agreed), so the earlier complete read with "$100,000" was used; the page sentence is on screen word for
+  word. One line two models heard as "We can make your payment processor…" was settled by a third model ("connect").
+- Ninth look, "keynote dark": dark glass panels, Poppins headings, blue glow, a five-segment section bar across the top.
+  Eight new transitions, checked against the thank-you trio's ledger (shared moves.json), 23 new library sounds,
+  one generated music bed.
+- Process slip: a second face-lock run was started on the same file while the first was still running; both wrote
+  the same output and log. Caught by the log turning binary; the surviving file was verified by a full decode (frame
+  count matched) before use. Check for a running job before starting a stage again.
+- The bed first measured 17.7 LU under the voice; lowered to 20 LU before delivery (he asked for "subtle").
