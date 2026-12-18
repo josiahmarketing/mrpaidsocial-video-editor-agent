@@ -1248,3 +1248,17 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
   the same output and log. Caught by the log turning binary; the surviving file was verified by a full decode (frame
   count matched) before use. Check for a running job before starting a stage again.
 - The bed first measured 17.7 LU under the voice; lowered to 20 LU before delivery (he asked for "subtle").
+
+## 2026-12-18 — "Timing: start before spring" (thank-you page), v1 (16:9)
+
+- The session moved to a fresh container: gitignored state was gone (MASTER_CONTEXT.md, every project folder, the
+  per-batch used-sound-id lists, models, Python libs, the render engine). Rebuilt: pip faster-whisper / onnxruntime /
+  opencv / mediapipe / noisereduce, apt libegl1 (mediapipe's face landmarker needs it), MODNet + face landmarker +
+  selfie segmenter downloads, HyperFrames + fontsource + gsap under outputs/_setup, and the per-project scripts.
+- Because the used-sound lists were lost, every sound effect was generated new (Higgsfield mirelo text-to-audio,
+  0.5 credits per 2 s), so none can repeat an earlier video. The transition ledger was re-seeded from the moves
+  recorded in this log's sessions.
+- One OBS take (2:47, restarts) -> 16 clean reads, 30 s at 1.1x. Tenth look, "forecast": frosted sky-glass cards,
+  winter blue warming to spring amber, weather icons, a month strip, a phone feed with an incoming call, a ramp chart
+  (setup week, Meta learning, start now vs March), a territory map with a lock. Six new transitions. Blur 3.5.
+- Lesson: keep the used-sound ledger somewhere that survives a container change (it lived only in gitignored outputs).
