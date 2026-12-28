@@ -1262,3 +1262,17 @@ Skill touched: sound-design (bed level depends on what the bed plays; measuring 
   winter blue warming to spring amber, weather icons, a month strip, a phone feed with an incoming call, a ramp chart
   (setup week, Meta learning, start now vs March), a territory map with a lock. Six new transitions. Blur 3.5.
 - Lesson: keep the used-sound ledger somewhere that survives a container change (it lived only in gitignored outputs).
+
+## 2026-12-28 — "You're booked" (top thank-you video), v1 (16:9)
+
+- One OBS take (2:48, restarts) -> 19 clean reads, 44 s at 1.1x. Plain cuts between sentences (his ask this time);
+  a different transition only at each stage change. Eleventh look, "ticket": a cream booking ticket with a blue
+  header and a perforated stub, a phone for the Unknown Senders / save-my-number steps, a number sheet, video cards,
+  a calendar card. The brief's first-3-seconds on-screen text is the opening ticket.
+- His ad-libbed close ("talk soon, show up with a laptop…") ran on with no pause: a cut from the utterance's word
+  times clipped "Show"; the start was set from the loudness envelope instead. The same piece also carried a mutter
+  ("that was, dude") after its last word, inside the utterance's end time; caught only by re-hearing the master's
+  last seconds with a second model, then the piece's end was set by the envelope gap. Lesson: when a piece is a
+  slice of a longer utterance, re-hear the joined output around it, not the source utterance.
+- Sounds: all newly generated (Higgsfield Mirelo SFX 2.0, now `mirelo_text_to_sfx_2`, 1 credit each); music bed
+  generated; bed 21 LU under the voice.
